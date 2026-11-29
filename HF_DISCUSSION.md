@@ -4,7 +4,7 @@
 > 1. 标题粘这个（英文优先）：
 >    `[HER Hack-Astron #8] [Spark × SkillHub] EvidenceFirst — Verifiable Legal Checklist Auditor for Domestic-Violence Filings`
 > 2. 正文从下面「English submission」开始整段复制，到中文部分结尾。
-> 3. `[方括号]` 共 4 处占位符，换成你的真实信息。
+> 3. `[方括号]` 还剩 2 处待填：Hugging Face 主页（第 216 行）、演示视频链接（第 95 行）。
 
 ---
 
@@ -212,8 +212,8 @@ python check_acceptance.py
 
 ## Contributors and disclosure
 
-**Human contributor**: `[your name]`
-GitHub: `[your GitHub profile]` · Hugging Face: `[your HF profile]`
+**Human contributor**: `屠博为（BoweiTu）`
+GitHub: `https://github.com/BoweiTu` · Hugging Face: `[your HF profile]`
 Individual entry. Contribution: chose the topic and user scenario, set the boundary that the model must never make legal judgments, provided and de-identified the test samples, executed every local run, recorded the demo video, and decided the submission content.
 
 **How AI assisted**: an AI coding assistant helped implement and debug the code (dual-track extraction, verification rules, and locating three runtime defects), retrieved and char-by-char checked statutory texts, generated the HTML reports, and drafted the documentation. All Spark-X2.6-4B inference was executed by the human entrant on local hardware. The AI tool is **not** listed as a human contributor.
