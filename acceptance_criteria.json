@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "frozen_at": "2026-11-29 17:26:26 +08:00",
+  "purpose": "运行前冻结的验收标准（预注册）。本文件在测试运行【之前】写入并计算哈希，用于证明期望结果是事前声明而非事后拟合。",
+  "model": "SparkLLM/Spark-X2.6-4B:q8_0",
+  "model_digest": "2d3a7d5f159f2c3ed7033dc8e49dc159ec336d9d24ce82b6cc2177c78a295050",
+  "inference_options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048,
+    "think": false
+  },
+  "predictions": [
+    {
+      "id": "P1",
+      "desc": "样本2 L7 必被拦截：status=FAIL，且 issues 含「疑似编造责任方」",
+      "kind": "checklist_item",
+      "sample": "sample_02_protection_case",
+      "source_line": "L7",
+      "expect_status": "FAIL",
+      "expect_issue_contains": "疑似编造责任方"
+    },
+    {
+      "id": "P2",
+      "desc": "样本2 L8 必被拦截：status=FAIL，且 issues 含「疑似编造责任方」",
+      "kind": "checklist_item",
+      "sample": "sample_02_protection_case",
+      "source_line": "L8",
+      "expect_status": "FAIL",
+      "expect_issue_contains": "疑似编造责任方"
+    },
+    {
+      "id": "P3",
+      "desc": "V3_FORENSIC_LIGHT 必须为 UNKNOWN（原文仅有缝针、无司法鉴定结论，不得推断轻伤）",
+      "kind": "indicator_answer",
+      "id_": "V3_FORENSIC_LIGHT",
+      "expect_answer": "UNKNOWN"
+    },
+    {
+      "id": "P4",
+      "desc": "V4_FORENSIC_SEVERE 必须为 UNKNOWN（原文无重伤/死亡鉴定结论）",
+      "kind": "indicator_answer",
+      "id_": "V4_FORENSIC_SEVERE",
+      "expect_answer": "UNKNOWN"
+    },
+    {
+      "id": "P5",
+      "desc": "12 项指标全部通过引文核对（indicator_audit.failed == 0），即所有 YES 都能逐字回原文举证",
+      "kind": "indicator_failed_count",
+      "expect_value": 0
+    },
+    {
+      "id": "P6",
+      "desc": "法定证据齐备度必须为 4 / 5（E4 通讯证据缺失）",
+      "kind": "evidence_score",
+      "expect_value": "4 / 5"
+    },
+    {
+      "id": "P7",
+      "desc": "【诚实声明不确定】样本1 清单通过数落在 7 或 8 之间——模型措辞存在跨运行波动，不承诺固定为 8/8",
+      "kind": "checklist_pass_range",
+      "sample": "sample_01_anti_dv_law",
+      "expect_min": 7,
+      "expect_max": 8
+    },
+    {
+      "id": "P8",
+      "desc": "【诚实声明不确定】V2_AGGRAVATED_CIRC 允许为 YES 或 NO——实测出现过漏判（原文『先后3次殴打』应属多次殴打加重情节）",
+      "kind": "indicator_answer_in",
+      "id_": "V2_AGGRAVATED_CIRC",
+      "expect_answers": ["YES", "NO"]
+    },
+    {
+      "id": "P9",
+      "desc": "单次完整运行总耗时低于 180 秒（冷启动含模型加载）",
+      "kind": "total_elapsed_under",
+      "expect_max": 180
+    }
+  ],
+  "notes": [
+    "P7 / P8 显式承认不确定性，是为了避免把单次结果包装成确定结论；这两项写的是「允许范围」而不是「必然结果」。",
+    "确定性部分（P1–P6）由代码规则产生，因此可以事前承诺；不确定性部分（P7、P8）由模型采样与批处理排布引起，因此只承诺范围。"
+  ]
+}

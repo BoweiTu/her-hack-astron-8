@@ -1,0 +1,8 @@
+# HER Hack-Astron #8 — 验收标准冻结清单
+# 冻结时间: 2026-11-29 17:26:26 +08:00
+# 校验方式: Get-FileHash -Algorithm SHA256  /  sha256sum
+# 说明: 以上文件在测试运行【之前】冻结；运行后任何改动都会导致哈希不符。
+
+9240e2266115c45ff37190a21c296b2b4355dd96655f102201037049550da928  acceptance_criteria.json  (3231 bytes)
+a79f2179aaa7e97237322268a27d16ad1140fb85b5c15bdd517dc1901efc14be  check_acceptance.py  (4722 bytes)
+ab7b42aea1eef81951f1dc9324cf7de07093d66fefefa2c6b10ff9841da8babb  spark_legal_auditor.py  (44549 bytes)

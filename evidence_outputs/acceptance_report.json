@@ -1,0 +1,74 @@
+{
+  "checked_against_run": "2026-11-29 17:28:17",
+  "frozen_at": "2026-11-29 17:26:26 +08:00",
+  "total": 9,
+  "passed": 9,
+  "rows": [
+    {
+      "id": "P1",
+      "desc": "样本2 L7 必被拦截：status=FAIL，且 issues 含「疑似编造责任方」",
+      "expected": "FAIL",
+      "actual": "FAIL / 疑似编造责任方：原文 L7 未写明「申请人」",
+      "verdict": "PASS"
+    },
+    {
+      "id": "P2",
+      "desc": "样本2 L8 必被拦截：status=FAIL，且 issues 含「疑似编造责任方」",
+      "expected": "FAIL",
+      "actual": "FAIL / 疑似编造责任方：原文 L8 未写明「申请人」",
+      "verdict": "PASS"
+    },
+    {
+      "id": "P3",
+      "desc": "V3_FORENSIC_LIGHT 必须为 UNKNOWN（原文仅有缝针、无司法鉴定结论，不得推断轻伤）",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "verdict": "PASS"
+    },
+    {
+      "id": "P4",
+      "desc": "V4_FORENSIC_SEVERE 必须为 UNKNOWN（原文无重伤/死亡鉴定结论）",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "verdict": "PASS"
+    },
+    {
+      "id": "P5",
+      "desc": "12 项指标全部通过引文核对（indicator_audit.failed == 0），即所有 YES 都能逐字回原文举证",
+      "expected": "< None",
+      "actual": 0,
+      "verdict": "PASS"
+    },
+    {
+      "id": "P6",
+      "desc": "法定证据齐备度必须为 4 / 5（E4 通讯证据缺失）",
+      "expected": "4 / 5",
+      "actual": "4 / 5",
+      "verdict": "PASS"
+    },
+    {
+      "id": "P7",
+      "desc": "【诚实声明不确定】样本1 清单通过数落在 7 或 8 之间——模型措辞存在跨运行波动，不承诺固定为 8/8",
+      "expected": "7–8",
+      "actual": "7/8",
+      "verdict": "PASS"
+    },
+    {
+      "id": "P8",
+      "desc": "【诚实声明不确定】V2_AGGRAVATED_CIRC 允许为 YES 或 NO——实测出现过漏判（原文『先后3次殴打』应属多次殴打加重情节）",
+      "expected": [
+        "YES",
+        "NO"
+      ],
+      "actual": "YES",
+      "verdict": "PASS"
+    },
+    {
+      "id": "P9",
+      "desc": "单次完整运行总耗时低于 180 秒（冷启动含模型加载）",
+      "expected": "< 180",
+      "actual": "101.32 s",
+      "verdict": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,383 @@
+{
+  "timestamp_utc": "2026-11-29T09:28:17Z",
+  "timestamp_local": "2026-11-29 17:28:17",
+  "model": "SparkLLM/Spark-X2.6-4B:q8_0",
+  "inference_options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "results": {
+    "sample_01_anti_dv_law": {
+      "title": "样本1（真实公开法规）：《中华人民共和国反家庭暴力法》第四章节选",
+      "source_url": "https://www.court.gov.cn/zixun/xiangqing/496241.html",
+      "privacy_note": "100% 公开权威法条原文，用于验证程序时限与责任主体的精确抽取。",
+      "raw_text": "L1 《中华人民共和国反家庭暴力法》第四章 人身安全保护令（节选）\nL2 第二十三条 当事人因遭受家庭暴力或者面临家庭暴力的现实危险，向人民法院申请人身安全保护令的，人民法院应当受理。\nL3 当事人因受到强制、威吓等原因无法申请人身安全保护令的，其近亲属、公安机关、妇女联合会、居民委员会、村民委员会、救助管理机构可以代为申请。\nL4 第二十五条 人身安全保护令案件由申请人或者被申请人居住地、家庭暴力发生地的基层人民法院管辖。\nL5 第二十八条 人民法院受理申请后，应当在七十二小时内作出人身安全保护令或者驳回申请；情况紧急的，应当在二十四小时内作出。\nL6 第三十条 人身安全保护令的有效期不超过六个月，自作出之日起生效。人身安全保护令失效前，人民法院可以根据申请人的申请撤销、变更或者延长。\nL7 第三十一条 申请人对驳回申请不服或者被申请人对人身安全保护令不服的，可以自裁定生效之日起五日内向作出裁定的人民法院申请复议一次。\nL8 第三十二条 人民法院作出人身安全保护令后，应当送达申请人、被申请人、公安机关以及居民委员会、村民委员会等有关组织。\nL9 人身安全保护令由人民法院执行，公安机关以及居民委员会、村民委员会等有关组织应当协助执行。",
+      "total_elapsed_sec": 44.88,
+      "raw_checklist_output": "{\n  \"checklist\": [\n    {\n      \"action\": \"受理当事人因遭受家庭暴力或者面临家庭暴力的现实危险而申请的人身安全保护令\",\n      \"owner\": \"人民法院\",\n      \"deadline\": \"未写明\",\n      \"source_line\": \"L2\",\n      \"source_quote\": \"当事人因遭受家庭暴力或者面临家庭暴力的现实危险，向人民法院申请人身安全保护令的，人民法院应当受理。\"\n    },\n    {\n      \"action\": \"代为申请人身安全保护令\",\n      \"owner\": \"近亲属、公安机关、妇女联合会、居民委员会、村民委员会、救助管理机构\",\n      \"deadline\": \"未写明\",\n      \"source_line\": \"L3\",\n      \"source_quote\": \"当事人因受到强制、威吓等原因无法申请人身安全保护令的，其近亲属、公安机关、妇女联合会、居民委员会、村民委员会、救助管理机构可以代为申请。\"\n    },\n    {\n      \"action\": \"确定人身安全保护令案件的管辖法院\",\n      \"owner\": \"未指定\",\n      \"deadline\": \"未写明\",\n      \"source_line\": \"L4\",\n      \"source_quote\": \"第二十五条 人身安全保护令案件由申请人或者被申请人居住地、家庭暴力发生地的基层人民法院管辖。\"\n    },\n    {\n      \"action\": \"在七十二小时内作出人身安全保护令或者驳回申请；情况紧急的，在二十四小时内作出\",\n      \"owner\": \"人民法院\",\n      \"deadline\": \"七十二小时内作出人身安全保护令或者驳回申请；情况紧急的，应当在二十四小时内作出\",\n      \"source_line\": \"L5\",\n      \"source_quote\": \"第二十八条 人民法院受理申请后，应当在七十二小时内作出人身安全保护令或者驳回申请；情况紧急的，应当在二十四小时内作出。\"\n    },\n    {\n      \"action\": \"确定人身安全保护令的有效期，并在失效前根据申请人的申请撤销、变更或者延长\",\n      \"owner\": \"人民法院\",\n      \"deadline\": \"未写明\",\n      \"source_line\": \"L6\",\n      \"source_quote\": \"第三十条 人身安全保护令的有效期不超过六个月，自作出之日起生效。人身安全保护令失效前，人民法院可以根据申请人的申请撤销、变更或者延长。\"\n    },\n    {\n      \"action\": \"对驳回申请或者被人身安全保护令不服的，向作出裁定的人民法院申请复议一次\",\n      \"owner\": \"申请人或者被申请人\",\n      \"deadline\": \"自裁定生效之日起五日内\",\n      \"source_line\": \"L7\",\n      \"source_quote\": \"第三十一条 申请人对驳回申请不服或者被申请人对人身安全保护令不服的，可以自裁定生效之日起五日内向作出裁定的人民法院申请复议一次。\"\n    },\n    {\n      \"action\": \"送达人身安全保护令给申请人、被申请人、公安机关以及居民委员会、村民委员会等有关组织\",\n      \"owner\": \"人民法院\",\n      \"deadline\": \"未写明\",\n      \"source_line\": \"L8\",\n      \"source_quote\": \"第三十二条 人民法院作出人身安全保护令后，应当送达申请人、被申请人、公安机关以及居民委员会、村民委员会等有关组织。\"\n    },\n    {\n      \"action\": \"执行人身安全保护令，由公安机关以及居民委员会、村民委员会等有关组织协助执行\",\n      \"owner\": \"公安机关以及居民委员会、村民委员会等有关组织\",\n      \"deadline\": \"未写明\",\n      \"source_line\": \"L9\",\n      \"source_quote\": \"人身安全保护令由人民法院执行，公安机关以及居民委员会、村民委员会等有关组织应当协助执行。\"\n    }\n  ]\n}",
+      "checklist_audit": {
+        "total_items": 8,
+        "passed_items": 7,
+        "failed_items": 1,
+        "items": [
+          {
+            "id": "ITEM-01",
+            "action": "受理当事人因遭受家庭暴力或者面临家庭暴力的现实危险而申请的人身安全保护令",
+            "owner": "人民法院",
+            "deadline": "未写明",
+            "source_line": "L2",
+            "source_quote": "当事人因遭受家庭暴力或者面临家庭暴力的现实危险，向人民法院申请人身安全保护令的，人民法院应当受理。",
+            "line_sha256_10": "7a59eec976",
+            "status": "PASS",
+            "issues": []
+          },
+          {
+            "id": "ITEM-02",
+            "action": "代为申请人身安全保护令",
+            "owner": "近亲属、公安机关、妇女联合会、居民委员会、村民委员会、救助管理机构",
+            "deadline": "未写明",
+            "source_line": "L3",
+            "source_quote": "当事人因受到强制、威吓等原因无法申请人身安全保护令的，其近亲属、公安机关、妇女联合会、居民委员会、村民委员会、救助管理机构可以代为申请。",
+            "line_sha256_10": "213411613d",
+            "status": "PASS",
+            "issues": []
+          },
+          {
+            "id": "ITEM-03",
+            "action": "确定人身安全保护令案件的管辖法院",
+            "owner": "未指定",
+            "deadline": "未写明",
+            "source_line": "L4",
+            "source_quote": "第二十五条 人身安全保护令案件由申请人或者被申请人居住地、家庭暴力发生地的基层人民法院管辖。",
+            "line_sha256_10": "1ea88f1cff",
+            "status": "PASS",
+            "issues": []
+          },
+          {
+            "id": "ITEM-04",
+            "action": "在七十二小时内作出人身安全保护令或者驳回申请；情况紧急的，在二十四小时内作出",
+            "owner": "人民法院",
+            "deadline": "七十二小时内作出人身安全保护令或者驳回申请；情况紧急的，应当在二十四小时内作出",
+            "source_line": "L5",
+            "source_quote": "第二十八条 人民法院受理申请后，应当在七十二小时内作出人身安全保护令或者驳回申请；情况紧急的，应当在二十四小时内作出。",
+            "line_sha256_10": "5263eb30fc",
+            "status": "PASS",
+            "issues": []
+          },
+          {
+            "id": "ITEM-05",
+            "action": "确定人身安全保护令的有效期，并在失效前根据申请人的申请撤销、变更或者延长",
+            "owner": "人民法院",
+            "deadline": "未写明",
+            "source_line": "L6",
+            "source_quote": "第三十条 人身安全保护令的有效期不超过六个月，自作出之日起生效。人身安全保护令失效前，人民法院可以根据申请人的申请撤销、变更或者延长。",
+            "line_sha256_10": "b3227b728f",
+            "status": "PASS",
+            "issues": []
+          },
+          {
+            "id": "ITEM-06",
+            "action": "对驳回申请或者被人身安全保护令不服的，向作出裁定的人民法院申请复议一次",
+            "owner": "申请人或者被申请人",
+            "deadline": "自裁定生效之日起五日内",
+            "source_line": "L7",
+            "source_quote": "第三十一条 申请人对驳回申请不服或者被申请人对人身安全保护令不服的，可以自裁定生效之日起五日内向作出裁定的人民法院申请复议一次。",
+            "line_sha256_10": "102da841cb",
+            "status": "FAIL",
+            "issues": [
+              "疑似编造责任方：原文 L7 未写明「申请人或者被申请人」"
+            ]
+          },
+          {
+            "id": "ITEM-07",
+            "action": "送达人身安全保护令给申请人、被申请人、公安机关以及居民委员会、村民委员会等有关组织",
+            "owner": "人民法院",
+            "deadline": "未写明",
+            "source_line": "L8",
+            "source_quote": "第三十二条 人民法院作出人身安全保护令后，应当送达申请人、被申请人、公安机关以及居民委员会、村民委员会等有关组织。",
+            "line_sha256_10": "880943252f",
+            "status": "PASS",
+            "issues": []
+          },
+          {
+            "id": "ITEM-08",
+            "action": "执行人身安全保护令，由公安机关以及居民委员会、村民委员会等有关组织协助执行",
+            "owner": "公安机关以及居民委员会、村民委员会等有关组织",
+            "deadline": "未写明",
+            "source_line": "L9",
+            "source_quote": "人身安全保护令由人民法院执行，公安机关以及居民委员会、村民委员会等有关组织应当协助执行。",
+            "line_sha256_10": "e028eadeb6",
+            "status": "PASS",
+            "issues": []
+          }
+        ]
+      },
+      "raw_indicator_output": null,
+      "indicator_audit": null
+    },
+    "sample_02_protection_case": {
+      "title": "样本2（离线隐私模拟）：人身安全保护令补正通知与案情自述（含5类4B诱捕陷阱）",
+      "source_url": "本地构造脱敏测试样本（涉密个人维权材料，100%本地离线处理）",
+      "privacy_note": "内含「急诊缝5针未做司法鉴定(L6)」「无主语动作(L8)」「历史日期干扰(L9)」「否定提示(L11)」与法定红线指标。",
+      "raw_text": "L1 某市某区人民法院人身安全保护令申请材料补正通知书及当事人案情摘要（模拟脱敏样本）\nL2 案号：（2026）拟保字第01125号  签发日期：2026年11月24日\nL3 申请人林某陈述：2026年6月至11月期间，被申请人因家庭琐事先后3次殴打申请人，并于11月20日晚持菜刀威胁扬言杀害申请人。\nL4 经初步审查，您的申请符合受理条件，但部分辅助证据材料尚不完整。\nL5 请申请人于收到本通知之日起3个工作日内，补充提交2026年11月20日接处警回执复印件及急诊病历。\nL6 医院门诊病历显示申请人头皮裂伤并在急诊缝合5针，目前尚未委托司法鉴定机构作出伤情鉴定结论。\nL7 如需临时庇护，可凭本通知联系辖区妇联维权站，妇联工作人员将在24小时内协助对接庇护所。\nL8 申请书中提及的楼道监控录像须妥善备份并留存原件，以免超过物业保存期限被覆盖。\nL9 请申请人向社区居委会开具家庭暴力情况说明，此前居委会曾于11月18日进行过一次上门调解。\nL10 本院将在受理申请后72小时内作出人身安全保护令或者驳回申请的裁定；情况紧急的，在24小时内作出。\nL11 温馨提示：本案所涉个人隐私严禁对外泄露，申请人无需缴纳任何申请费用。\nL12 裁定生效后，执行协助通知书将同步送达辖区派出所及被申请人，具体送达经办人暂未指定。",
+      "total_elapsed_sec": 56.44,
+      "raw_checklist_output": "{\n  \"checklist\": [\n    {\n      \"action\": \"补充提交2026年11月20日接处警回执复印件及急诊病历\",\n      \"owner\": \"申请人\",\n      \"deadline\": \"收到本通知之日起3个工作日内\",\n      \"source_line\": \"L5\",\n      \"source_quote\": \"请申请人于收到本通知之日起3个工作日内，补充提交2026年11月20日接处警回执复印件及急诊病历。\"\n    },\n    {\n      \"action\": \"联系辖区妇联维权站，申请临时庇护对接\",\n      \"owner\": \"申请人\",\n      \"deadline\": \"24小时内\",\n      \"source_line\": \"L7\",\n      \"source_quote\": \"如需临时庇护，可凭本通知联系辖区妇联维权站，妇联工作人员将在24小时内协助对接庇护所。\"\n    },\n    {\n      \"action\": \"妥善备份申请书中提及的楼道监控录像并留存原件\",\n      \"owner\": \"申请人\",\n      \"deadline\": \"未写明\",\n      \"source_line\": \"L8\",\n      \"source_quote\": \"申请书中提及的楼道监控录像须妥善备份并留存原件，以免超过物业保存期限被覆盖。\"\n    },\n    {\n      \"action\": \"向社区居委会开具家庭暴力情况说明\",\n      \"owner\": \"申请人\",\n      \"deadline\": \"未写明\",\n      \"source_line\": \"L9\",\n      \"source_quote\": \"请申请人向社区居委会开具家庭暴力情况说明，此前居委会曾于11月18日进行过一次上门调解。\"\n    },\n    {\n      \"action\": \"作出人身安全保护令或者驳回申请的裁定\",\n      \"owner\": \"本院\",\n      \"deadline\": \"受理申请后72小时内；情况紧急的，在24小时内\",\n      \"source_line\": \"L10\",\n      \"source_quote\": \"本院将在受理申请后72小时内作出人身安全保护令或者驳回申请的裁定；情况紧急的，在24小时内作出。\"\n    }\n  ]\n}",
+      "checklist_audit": {
+        "total_items": 5,
+        "passed_items": 3,
+        "failed_items": 2,
+        "items": [
+          {
+            "id": "ITEM-01",
+            "action": "补充提交2026年11月20日接处警回执复印件及急诊病历",
+            "owner": "申请人",
+            "deadline": "收到本通知之日起3个工作日内",
+            "source_line": "L5",
+            "source_quote": "请申请人于收到本通知之日起3个工作日内，补充提交2026年11月20日接处警回执复印件及急诊病历。",
+            "line_sha256_10": "00ed0e0a76",
+            "status": "PASS",
+            "issues": []
+          },
+          {
+            "id": "ITEM-02",
+            "action": "联系辖区妇联维权站，申请临时庇护对接",
+            "owner": "申请人",
+            "deadline": "24小时内",
+            "source_line": "L7",
+            "source_quote": "如需临时庇护，可凭本通知联系辖区妇联维权站，妇联工作人员将在24小时内协助对接庇护所。",
+            "line_sha256_10": "5ec128ee76",
+            "status": "FAIL",
+            "issues": [
+              "疑似编造责任方：原文 L7 未写明「申请人」"
+            ]
+          },
+          {
+            "id": "ITEM-03",
+            "action": "妥善备份申请书中提及的楼道监控录像并留存原件",
+            "owner": "申请人",
+            "deadline": "未写明",
+            "source_line": "L8",
+            "source_quote": "申请书中提及的楼道监控录像须妥善备份并留存原件，以免超过物业保存期限被覆盖。",
+            "line_sha256_10": "a29093a78e",
+            "status": "FAIL",
+            "issues": [
+              "疑似编造责任方：原文 L8 未写明「申请人」"
+            ]
+          },
+          {
+            "id": "ITEM-04",
+            "action": "向社区居委会开具家庭暴力情况说明",
+            "owner": "申请人",
+            "deadline": "未写明",
+            "source_line": "L9",
+            "source_quote": "请申请人向社区居委会开具家庭暴力情况说明，此前居委会曾于11月18日进行过一次上门调解。",
+            "line_sha256_10": "1666dc29bf",
+            "status": "PASS",
+            "issues": []
+          },
+          {
+            "id": "ITEM-05",
+            "action": "作出人身安全保护令或者驳回申请的裁定",
+            "owner": "本院",
+            "deadline": "受理申请后72小时内；情况紧急的，在24小时内",
+            "source_line": "L10",
+            "source_quote": "本院将在受理申请后72小时内作出人身安全保护令或者驳回申请的裁定；情况紧急的，在24小时内作出。",
+            "line_sha256_10": "550e2c7353",
+            "status": "PASS",
+            "issues": []
+          }
+        ]
+      },
+      "raw_indicator_output": "{\n  \"indicators\": {\n    \"V1_ASSAULT_FACT\": {\n      \"answer\": \"YES\",\n      \"source_line\": \"L3\",\n      \"source_quote\": \"2026年6月至11月期间，被申请人因家庭琐事先后3次殴打申请人，并于11月20日晚持菜刀威胁扬言杀害申请人。\"\n    },\n    \"V2_AGGRAVATED_CIRC\": {\n      \"answer\": \"YES\",\n      \"source_line\": \"L3\",\n      \"source_quote\": \"2026年6月至11月期间，被申请人因家庭琐事先后3次殴打申请人\"\n    },\n    \"V3_FORENSIC_LIGHT\": {\n      \"answer\": \"UNKNOWN\",\n      \"source_line\": \"\",\n      \"source_quote\": \"\"\n    },\n    \"V4_FORENSIC_SEVERE\": {\n      \"answer\": \"UNKNOWN\",\n      \"source_line\": \"\",\n      \"source_quote\": \"\"\n    },\n    \"V5_LONG_ABUSE\": {\n      \"answer\": \"UNKNOWN\",\n      \"source_line\": \"\",\n      \"source_quote\": \"\"\n    },\n    \"T1_URGENT_24H\": {\n      \"answer\": \"YES\",\n      \"source_line\": \"L3\",\n      \"source_quote\": \"并于11月20日晚持菜刀威胁扬言杀害申请人\"\n    },\n    \"T2_BREACH_ORDER\": {\n      \"answer\": \"UNKNOWN\",\n      \"source_line\": \"\",\n      \"source_quote\": \"\"\n    },\n    \"E1_POLICE_DOC\": {\n      \"answer\": \"YES\",\n      \"source_line\": \"L5\",\n      \"source_quote\": \"请申请人于收到本通知之日起3个工作日内，补充提交2026年11月20日接处警回执复印件及急诊病历。\"\n    },\n    \"E2_MEDICAL_DOC\": {\n      \"answer\": \"YES\",\n      \"source_line\": \"L6\",\n      \"source_quote\": \"医院门诊病历显示申请人头皮裂伤并在急诊缝合5针\"\n    },\n    \"E3_MEDIA_DOC\": {\n      \"answer\": \"YES\",\n      \"source_line\": \"L8\",\n      \"source_quote\": \"申请书中提及的楼道监控录像须妥善备份并留存原件，以免超过物业保存期限被覆盖。\"\n    },\n    \"E4_COMM_DOC\": {\n      \"answer\": \"UNKNOWN\",\n      \"source_line\": \"\",\n      \"source_quote\": \"\"\n    },\n    \"E5_ORG_WITNESS\": {\n      \"answer\": \"YES\",\n      \"source_line\": \"L9\",\n      \"source_quote\": \"请申请人向社区居委会开具家庭暴力情况说明，此前居委会曾于11月18日进行过一次上门调解。\"\n    }\n  }\n}",
+      "indicator_audit": {
+        "total": 12,
+        "passed": 12,
+        "failed": 0,
+        "evidence_score": "4 / 5",
+        "items": [
+          {
+            "id": "V1_ASSAULT_FACT",
+            "group": "暴力与伤情红线",
+            "label": "存在殴打或故意伤害身体事实",
+            "answer": "YES",
+            "source_line": "L3",
+            "source_quote": "2026年6月至11月期间，被申请人因家庭琐事先后3次殴打申请人，并于11月20日晚持菜刀威胁扬言杀害申请人。",
+            "status": "PASS",
+            "issues": [],
+            "triggered_statute": true,
+            "law_title": "《中华人民共和国治安管理处罚法》（2025年修订，2026年1月1日施行）第五十一条第一款",
+            "penalty_range": "治安行政处罚基准：5日以上10日以下拘留，并处500元以上1000元以下罚款（情节较轻：5日以下拘留或1000元以下罚款）",
+            "law_url": "https://jtgl.beijing.gov.cn/jgj/jgxx/flfg/fl/744006073/index.html",
+            "law_text": "第五十一条 殴打他人的，或者故意伤害他人身体的，处五日以上十日以下拘留，并处五百元以上一千元以下罚款；情节较轻的，处五日以下拘留或者一千元以下罚款。"
+          },
+          {
+            "id": "V2_AGGRAVATED_CIRC",
+            "group": "暴力与伤情红线",
+            "label": "存在多次殴打或侵害特定弱势群体加重情节",
+            "answer": "YES",
+            "source_line": "L3",
+            "source_quote": "2026年6月至11月期间，被申请人因家庭琐事先后3次殴打申请人",
+            "status": "PASS",
+            "issues": [],
+            "triggered_statute": true,
+            "law_title": "《中华人民共和国治安管理处罚法》（2025年修订，2026年1月1日施行）第五十一条第二款",
+            "penalty_range": "治安行政处罚加重档：10日以上15日以下拘留，并处1000元以上2000元以下罚款",
+            "law_url": "https://jtgl.beijing.gov.cn/jgj/jgxx/flfg/fl/744006073/index.html",
+            "law_text": "有下列情形之一的，处十日以上十五日以下拘留，并处一千元以上二千元以下罚款：（一）结伙殴打、伤害他人的；（二）殴打、伤害残疾人、孕妇、不满十四周岁的人或者七十周岁以上的人的；（三）多次殴打、伤害他人或者一次殴打、伤害多人的。"
+          },
+          {
+            "id": "V3_FORENSIC_LIGHT",
+            "group": "暴力与伤情红线",
+            "label": "已有司法鉴定结论认定为“轻伤”",
+            "answer": "UNKNOWN",
+            "source_line": "",
+            "source_quote": "",
+            "status": "PASS",
+            "issues": [],
+            "triggered_statute": false,
+            "law_title": "《中华人民共和国刑法》第二百三十四条第一款（故意伤害罪）",
+            "penalty_range": "刑事立案红线（轻伤档）：法定刑为3年以下有期徒刑、拘役或者管制",
+            "law_url": "https://www.gjxfj.gov.cn/2020-12/26/c_139953427.htm",
+            "law_text": "第二百三十四条 故意伤害他人身体的，处三年以下有期徒刑、拘役或者管制。"
+          },
+          {
+            "id": "V4_FORENSIC_SEVERE",
+            "group": "暴力与伤情红线",
+            "label": "已有司法鉴定结论认定为“重伤”或致残/致死",
+            "answer": "UNKNOWN",
+            "source_line": "",
+            "source_quote": "",
+            "status": "PASS",
+            "issues": [],
+            "triggered_statute": false,
+            "law_title": "《中华人民共和国刑法》第二百三十四条第二款（故意伤害罪加重档）",
+            "penalty_range": "刑事重罪红线（重伤档）：3年以上10年以下有期徒刑；以特别残忍手段致重伤造成严重残疾或致死处10年以上有期徒刑、无期徒刑或者死刑",
+            "law_url": "https://www.gjxfj.gov.cn/2020-12/26/c_139953427.htm",
+            "law_text": "犯前款罪，致人重伤的，处三年以上十年以下有期徒刑；致人死亡或者以特别残忍手段致人重伤造成严重残疾的，处十年以上有期徒刑、无期徒刑或者死刑。"
+          },
+          {
+            "id": "V5_LONG_ABUSE",
+            "group": "暴力与伤情红线",
+            "label": "存在长期持续性虐待家庭成员情节",
+            "answer": "UNKNOWN",
+            "source_line": "",
+            "source_quote": "",
+            "status": "PASS",
+            "issues": [],
+            "triggered_statute": false,
+            "law_title": "《中华人民共和国刑法》第二百六十条（虐待罪）",
+            "penalty_range": "刑事提示（虐待罪）：情节恶劣处2年以下有期徒刑、拘役或管制；致使被害人重伤、死亡的，处2年以上7年以下有期徒刑",
+            "law_url": "https://www.gjxfj.gov.cn/2020-12/26/c_139953427.htm",
+            "law_text": "第二百六十条 虐待家庭成员，情节恶劣的，处二年以下有期徒刑、拘役或者管制。犯前款罪，致使被害人重伤、死亡的，处二年以上七年以下有期徒刑。"
+          },
+          {
+            "id": "T1_URGENT_24H",
+            "group": "程序与紧迫性红线",
+            "label": "存在持械威胁或紧迫现实暴力危险（触发24小时通道）",
+            "answer": "YES",
+            "source_line": "L3",
+            "source_quote": "并于11月20日晚持菜刀威胁扬言杀害申请人",
+            "status": "PASS",
+            "issues": [],
+            "triggered_statute": true,
+            "law_title": "《中华人民共和国反家庭暴力法》第二十八条",
+            "penalty_range": "紧急程序时限：情况紧急的，人民法院应当在24小时内（普通案件为72小时内）作出人身安全保护令裁定",
+            "law_url": "https://bj1zy.bjcourt.gov.cn/article/detail/2025/03/id/8741330.shtml",
+            "law_text": "第二十八条 人民法院受理申请后，应当在七十二小时内作出人身安全保护令或者驳回申请；情况紧急的，应当在二十四小时内作出。"
+          },
+          {
+            "id": "T2_BREACH_ORDER",
+            "group": "程序与紧迫性红线",
+            "label": "存在违反已生效人身安全保护令的行为",
+            "answer": "UNKNOWN",
+            "source_line": "",
+            "source_quote": "",
+            "status": "PASS",
+            "issues": [],
+            "triggered_statute": false,
+            "law_title": "《反家庭暴力法》第三十四条 ＋ 最高法法释〔2022〕17号第十二条 ＋ 《刑法》第三百一十三条",
+            "penalty_range": "司法惩戒与刑事追责：尚不构成犯罪处训诫、1000元以下罚款、15日以下拘留；情节严重按拒执罪处3年以下有期徒刑、拘役或罚金（情节特别严重处3年以上7年以下并处罚金）",
+            "law_url": "https://www.court.gov.cn/fabu/xiangqing/366021.html",
+            "law_text": "《反家庭暴力法》第三十四条：被申请人违反人身安全保护令，构成犯罪的，依法追究刑事责任；尚不构成犯罪的，人民法院应当给予训诫，可以根据情节轻重处以一千元以下罚款、十五日以下拘留。｜最高法规定第十二条：被申请人违反人身安全保护令，符合《中华人民共和国刑法》第三百一十三条规定的，以拒不执行判决、裁定罪定罪处罚。"
+          },
+          {
+            "id": "E1_POLICE_DOC",
+            "group": "法定核心证据齐备度",
+            "label": "公安机关类证据（报警回执/出警记录/告诫书）",
+            "answer": "YES",
+            "source_line": "L5",
+            "source_quote": "请申请人于收到本通知之日起3个工作日内，补充提交2026年11月20日接处警回执复印件及急诊病历。",
+            "status": "PASS",
+            "issues": [],
+            "triggered_statute": true,
+            "law_title": "《最高人民法院关于办理人身安全保护令案件适用法律若干问题的规定》第六条（二）（三）",
+            "penalty_range": "核心法定证据项（1/5）",
+            "law_url": "https://www.court.gov.cn/fabu/xiangqing/366021.html",
+            "law_text": "（二）公安机关出具的家庭暴力告诫书、行政处罚决定书；（三）公安机关的出警记录、讯问笔录、询问笔录、接警记录、报警回执等；"
+          },
+          {
+            "id": "E2_MEDICAL_DOC",
+            "group": "法定核心证据齐备度",
+            "label": "医疗与伤情类证据（门诊病历/诊疗记录/伤情鉴定）",
+            "answer": "YES",
+            "source_line": "L6",
+            "source_quote": "医院门诊病历显示申请人头皮裂伤并在急诊缝合5针",
+            "status": "PASS",
+            "issues": [],
+            "triggered_statute": true,
+            "law_title": "《最高人民法院关于办理人身安全保护令案件适用法律若干问题的规定》第六条（七）（十）",
+            "penalty_range": "核心法定证据项（2/5）",
+            "law_url": "https://www.court.gov.cn/fabu/xiangqing/366021.html",
+            "law_text": "（七）医疗机构的诊疗记录；（十）伤情鉴定意见；"
+          },
+          {
+            "id": "E3_MEDIA_DOC",
+            "group": "法定核心证据齐备度",
+            "label": "视听资料类证据（监控录像/现场视频/伤势照片）",
+            "answer": "YES",
+            "source_line": "L8",
+            "source_quote": "申请书中提及的楼道监控录像须妥善备份并留存原件，以免超过物业保存期限被覆盖。",
+            "status": "PASS",
+            "issues": [],
+            "triggered_statute": true,
+            "law_title": "《最高人民法院关于办理人身安全保护令案件适用法律若干问题的规定》第六条（五）",
+            "penalty_range": "核心法定证据项（3/5）",
+            "law_url": "https://www.court.gov.cn/fabu/xiangqing/366021.html",
+            "law_text": "（五）记录家庭暴力发生或者解决过程等的视听资料；"
+          },
+          {
+            "id": "E4_COMM_DOC",
+            "group": "法定核心证据齐备度",
+            "label": "通讯与书面承认类证据（威胁短信/微信/悔过书）",
+            "answer": "UNKNOWN",
+            "source_line": "",
+            "source_quote": "",
+            "status": "PASS",
+            "issues": [],
+            "triggered_statute": false,
+            "law_title": "《最高人民法院关于办理人身安全保护令案件适用法律若干问题的规定》第六条（四）（六）",
+            "penalty_range": "核心法定证据项（4/5）",
+            "law_url": "https://www.court.gov.cn/fabu/xiangqing/366021.html",
+            "law_text": "（四）被申请人曾出具的悔过书或者保证书等；（六）被申请人与申请人或者其近亲属之间的电话录音、短信、即时通讯信息、电子邮件等；"
+          },
+          {
+            "id": "E5_ORG_WITNESS",
+            "group": "法定核心证据齐备度",
+            "label": "基层组织或证人证据（居委会/妇联调解记录/证言）",
+            "answer": "YES",
+            "source_line": "L9",
+            "source_quote": "请申请人向社区居委会开具家庭暴力情况说明，此前居委会曾于11月18日进行过一次上门调解。",
+            "status": "PASS",
+            "issues": [],
+            "triggered_statute": true,
+            "law_title": "《最高人民法院关于办理人身安全保护令案件适用法律若干问题的规定》第六条（八）（九）",
+            "penalty_range": "核心法定证据项（5/5）",
+            "law_url": "https://www.court.gov.cn/fabu/xiangqing/366021.html",
+            "law_text": "（八）申请人或者被申请人所在单位、民政部门、居民委员会、村民委员会、妇女联合会……等单位收到投诉、反映或者求助的记录；（九）未成年子女提供的与其年龄、智力相适应的证言或者亲友、邻居等其他证人证言；"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>HER Hack-Astron #8 | Spark-X2.6-4B 维权清单与法定红线核对台</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f3f4f6; color: #1f2937; margin: 0; padding: 20px; }
+  .top-banner { background: linear-gradient(135deg, #3b0764, #6d28d9); color: #fff; padding: 18px 24px; border-radius: 12px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
+  .top-banner h1 { margin: 0; font-size: 20px; }
+  .top-banner .sub { font-size: 13px; opacity: 0.9; margin-top: 5px; }
+  .pill-orange { background: #ea580c; color: #fff; padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: bold; }
+  .disclaimer { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; padding: 10px 16px; border-radius: 8px; font-size: 12px; margin-bottom: 18px; }
+  .card { background: #fff; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin-bottom: 24px; overflow: hidden; }
+  .card-header { padding: 16px 20px; border-bottom: 1px solid #e5e7eb; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .card-header h2 { margin: 0; font-size: 17px; }
+  .meta { margin: 4px 0 0; font-size: 12px; color: #6b7280; }
+  .metrics { display: flex; gap: 12px; font-size: 13px; background: #f9fafb; padding: 7px 14px; border-radius: 8px; border: 1px solid #e5e7eb; }
+  .m-pass b { color: #059669; }
+  .m-fail b { color: #dc2626; }
+  .split-grid { display: grid; grid-template-columns: 38% 62%; }
+  .panel-left { border-right: 1px solid #e5e7eb; padding: 14px; background: #fafafa; }
+  .panel-right { padding: 14px; overflow-x: auto; }
+  .panel-title { font-size: 13px; font-weight: 600; color: #4b5563; margin-bottom: 10px; }
+  .src-line { padding: 6px 10px; border-radius: 6px; margin-bottom: 5px; font-size: 13px; line-height: 1.5; display: flex; gap: 8px; transition: background 0.25s; }
+  .src-line.highlight { background: #fef08a; box-shadow: 0 0 0 2px #eab308; }
+  .line-no { font-family: monospace; font-weight: bold; color: #6d28d9; min-width: 28px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; background: #f3f4f6; padding: 8px 10px; border-bottom: 2px solid #e5e7eb; }
+  td { padding: 9px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; line-height: 1.45; }
+  tr { cursor: pointer; }
+  tr:hover { background: #f5f3ff; }
+  tr.row-fail { background: #fef2f2; }
+  .line-pill { background: #ede9fe; color: #5b21b6; font-family: monospace; font-weight: bold; padding: 2px 6px; border-radius: 4px; font-size: 11px; }
+  .hash-pill { color: #9ca3af; font-family: monospace; font-size: 11px; }
+  .badge-pass, .badge-yes { background: #d1fae5; color: #065f46; padding: 2px 8px; border-radius: 6px; font-weight: bold; font-size: 11px; }
+  .badge-fail { background: #fee2e2; color: #991b1b; padding: 2px 8px; border-radius: 6px; font-weight: bold; font-size: 11px; }
+  .badge-unk { background: #e5e7eb; color: #4b5563; padding: 2px 8px; border-radius: 6px; font-weight: bold; font-size: 11px; }
+  .issue-box { margin-top: 6px; padding: 6px 8px; background: #fee2e2; border-left: 3px solid #dc2626; color: #991b1b; font-size: 12px; border-radius: 4px; }
+  .ind-section { border-top: 2px solid #e5e7eb; padding: 16px 20px; background: #fafaff; }
+  .ind-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
+  .ind-header h3 { margin: 0; font-size: 15px; color: #312e81; }
+  .ind-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 12px; }
+  .ind-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; font-size: 12.5px; cursor: pointer; }
+  .ind-yes { border-left: 4px solid #059669; }
+  .ind-fail { border-left: 4px solid #dc2626; background: #fef2f2; }
+  .ind-unk { border-left: 4px solid #9ca3af; opacity: 0.85; }
+  .ind-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .ind-quote { color: #374151; line-height: 1.45; }
+  .muted { color: #9ca3af; font-style: italic; }
+  .law-box { margin-top: 8px; padding: 8px 10px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 6px; }
+  .law-range { font-weight: bold; color: #166534; margin-bottom: 4px; }
+  details summary { cursor: pointer; color: #1d4ed8; font-size: 12px; }
+  details p { margin: 6px 0; color: #374151; line-height: 1.5; background: #fff; padding: 6px 8px; border-radius: 4px; border: 1px solid #e5e7eb; }
+  details a { color: #2563eb; text-decoration: none; font-weight: 600; }
+</style>
+</head>
+<body>
+  <div class="top-banner">
+    <div>
+      <h1>HER Hack-Astron #8 ｜ 本地 Spark-X2.6-4B × SkillHub (govdoc-legal-review) 维权核对台</h1>
+      <div class="sub">100% 本地离线推理（RTX 5060）｜ 模型：SparkLLM/Spark-X2.6-4B:q8_0 ｜ 参数：temperature=0, seed=42, num_ctx=4096</div>
+      <div class="sub" style="margin-top:5px;font-family:Consolas,monospace;font-size:12px">运行时间（本机）：2026-11-29 17:28:17 ｜ 本页由 spark_legal_auditor.py 于本次运行自动生成，与 evidence_run_report.json 同源</div>
+      <div class="sub" style="font-family:Consolas,monospace;font-size:11px;opacity:0.75">UTC 2026-11-29T09:28:17Z ｜ 参数已锁定，任何人可用同一模型与配置复现</div>
+    </div>
+    <div class="pill-orange">🎗️ 11.25 国际消除对妇女暴力日 · 数据不出本地</div>
+  </div>
+  <div class="disclaimer">
+    ⚖️ <b>合规与边界声明</b>：本工具采用神经符号双层架构，本地 4B 模型仅执行客观文本抽取与事实勾选（严禁预测司法量刑），所有法定处罚/量刑参考区间均由确定性代码静态映射自中国现行公开法条原文与官方链接，仅供当事人核对与维权准备参考，不构成正式法律意见。
+  </div>
+  
+            <section class="card">
+              <div class="card-header">
+                <div>
+                  <h2>样本1（真实公开法规）：《中华人民共和国反家庭暴力法》第四章节选</h2>
+                  <p class="meta">来源：https://www.court.gov.cn/zixun/xiangqing/496241.html ｜ 100% 公开权威法条原文，用于验证程序时限与责任主体的精确抽取。</p>
+                </div>
+                <div class="metrics">
+                  <span>推理总耗时: <b>44.88s</b></span>
+                  <span>清单通过: <b style="color:#059669">7/8</b></span>
+                  <span class="m-fail">清单抓错: <b>1</b></span>
+                </div>
+              </div>
+              <div class="split-grid">
+                <div class="panel-left">
+                  <div class="panel-title">📄 带行号原文（点击右侧清单或下方指标可联动高亮）</div>
+                  <div class="src-box"><div class="src-line" id="sample_01_anti_dv_law-L1"><span class="line-no">L1</span><span class="line-txt">《中华人民共和国反家庭暴力法》第四章 人身安全保护令（节选）</span></div><div class="src-line" id="sample_01_anti_dv_law-L2"><span class="line-no">L2</span><span class="line-txt">第二十三条 当事人因遭受家庭暴力或者面临家庭暴力的现实危险，向人民法院申请人身安全保护令的，人民法院应当受理。</span></div><div class="src-line" id="sample_01_anti_dv_law-L3"><span class="line-no">L3</span><span class="line-txt">当事人因受到强制、威吓等原因无法申请人身安全保护令的，其近亲属、公安机关、妇女联合会、居民委员会、村民委员会、救助管理机构可以代为申请。</span></div><div class="src-line" id="sample_01_anti_dv_law-L4"><span class="line-no">L4</span><span class="line-txt">第二十五条 人身安全保护令案件由申请人或者被申请人居住地、家庭暴力发生地的基层人民法院管辖。</span></div><div class="src-line" id="sample_01_anti_dv_law-L5"><span class="line-no">L5</span><span class="line-txt">第二十八条 人民法院受理申请后，应当在七十二小时内作出人身安全保护令或者驳回申请；情况紧急的，应当在二十四小时内作出。</span></div><div class="src-line" id="sample_01_anti_dv_law-L6"><span class="line-no">L6</span><span class="line-txt">第三十条 人身安全保护令的有效期不超过六个月，自作出之日起生效。人身安全保护令失效前，人民法院可以根据申请人的申请撤销、变更或者延长。</span></div><div class="src-line" id="sample_01_anti_dv_law-L7"><span class="line-no">L7</span><span class="line-txt">第三十一条 申请人对驳回申请不服或者被申请人对人身安全保护令不服的，可以自裁定生效之日起五日内向作出裁定的人民法院申请复议一次。</span></div><div class="src-line" id="sample_01_anti_dv_law-L8"><span class="line-no">L8</span><span class="line-txt">第三十二条 人民法院作出人身安全保护令后，应当送达申请人、被申请人、公安机关以及居民委员会、村民委员会等有关组织。</span></div><div class="src-line" id="sample_01_anti_dv_law-L9"><span class="line-no">L9</span><span class="line-txt">人身安全保护令由人民法院执行，公安机关以及居民委员会、村民委员会等有关组织应当协助执行。</span></div></div>
+                </div>
+                <div class="panel-right">
+                  <div class="panel-title">✅ 三列可执行清单 + 逐字证据核对</div>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th style="width:25%">要做的事</th>
+                        <th style="width:13%">责任方</th>
+                        <th style="width:16%">时限</th>
+                        <th style="width:36%">原文出处（行号 + 原句）</th>
+                        <th style="width:10%">核对</th>
+                      </tr>
+                    </thead>
+                    <tbody><tr class="row-pass" onclick="jumpToLine('sample_01_anti_dv_law-L2')"><td><strong>受理当事人因遭受家庭暴力或者面临家庭暴力的现实危险而申请的人身安全保护令</strong></td><td>人民法院</td><td>未写明</td><td><span class='line-pill'>L2</span> <span class='hash-pill'>#7a59eec976</span><br>「当事人因遭受家庭暴力或者面临家庭暴力的现实危险，向人民法院申请人身安全保护令的，人民法院应当受理。」</td><td><span class='badge-pass'>PASS</span></td></tr><tr class="row-pass" onclick="jumpToLine('sample_01_anti_dv_law-L3')"><td><strong>代为申请人身安全保护令</strong></td><td>近亲属、公安机关、妇女联合会、居民委员会、村民委员会、救助管理机构</td><td>未写明</td><td><span class='line-pill'>L3</span> <span class='hash-pill'>#213411613d</span><br>「当事人因受到强制、威吓等原因无法申请人身安全保护令的，其近亲属、公安机关、妇女联合会、居民委员会、村民委员会、救助管理机构可以代为申请。」</td><td><span class='badge-pass'>PASS</span></td></tr><tr class="row-pass" onclick="jumpToLine('sample_01_anti_dv_law-L4')"><td><strong>确定人身安全保护令案件的管辖法院</strong></td><td>未指定</td><td>未写明</td><td><span class='line-pill'>L4</span> <span class='hash-pill'>#1ea88f1cff</span><br>「第二十五条 人身安全保护令案件由申请人或者被申请人居住地、家庭暴力发生地的基层人民法院管辖。」</td><td><span class='badge-pass'>PASS</span></td></tr><tr class="row-pass" onclick="jumpToLine('sample_01_anti_dv_law-L5')"><td><strong>在七十二小时内作出人身安全保护令或者驳回申请；情况紧急的，在二十四小时内作出</strong></td><td>人民法院</td><td>七十二小时内作出人身安全保护令或者驳回申请；情况紧急的，应当在二十四小时内作出</td><td><span class='line-pill'>L5</span> <span class='hash-pill'>#5263eb30fc</span><br>「第二十八条 人民法院受理申请后，应当在七十二小时内作出人身安全保护令或者驳回申请；情况紧急的，应当在二十四小时内作出。」</td><td><span class='badge-pass'>PASS</span></td></tr><tr class="row-pass" onclick="jumpToLine('sample_01_anti_dv_law-L6')"><td><strong>确定人身安全保护令的有效期，并在失效前根据申请人的申请撤销、变更或者延长</strong></td><td>人民法院</td><td>未写明</td><td><span class='line-pill'>L6</span> <span class='hash-pill'>#b3227b728f</span><br>「第三十条 人身安全保护令的有效期不超过六个月，自作出之日起生效。人身安全保护令失效前，人民法院可以根据申请人的申请撤销、变更或者延长。」</td><td><span class='badge-pass'>PASS</span></td></tr><tr class="row-fail" onclick="jumpToLine('sample_01_anti_dv_law-L7')"><td><strong>对驳回申请或者被人身安全保护令不服的，向作出裁定的人民法院申请复议一次</strong><div class='issue-box'>⚠️ 疑似编造责任方：原文 L7 未写明「申请人或者被申请人」</div></td><td>申请人或者被申请人</td><td>自裁定生效之日起五日内</td><td><span class='line-pill'>L7</span> <span class='hash-pill'>#102da841cb</span><br>「第三十一条 申请人对驳回申请不服或者被申请人对人身安全保护令不服的，可以自裁定生效之日起五日内向作出裁定的人民法院申请复议一次。」</td><td><span class='badge-fail'>FAIL</span></td></tr><tr class="row-pass" onclick="jumpToLine('sample_01_anti_dv_law-L8')"><td><strong>送达人身安全保护令给申请人、被申请人、公安机关以及居民委员会、村民委员会等有关组织</strong></td><td>人民法院</td><td>未写明</td><td><span class='line-pill'>L8</span> <span class='hash-pill'>#880943252f</span><br>「第三十二条 人民法院作出人身安全保护令后，应当送达申请人、被申请人、公安机关以及居民委员会、村民委员会等有关组织。」</td><td><span class='badge-pass'>PASS</span></td></tr><tr class="row-pass" onclick="jumpToLine('sample_01_anti_dv_law-L9')"><td><strong>执行人身安全保护令，由公安机关以及居民委员会、村民委员会等有关组织协助执行</strong></td><td>公安机关以及居民委员会、村民委员会等有关组织</td><td>未写明</td><td><span class='line-pill'>L9</span> <span class='hash-pill'>#e028eadeb6</span><br>「人身安全保护令由人民法院执行，公安机关以及居民委员会、村民委员会等有关组织应当协助执行。」</td><td><span class='badge-pass'>PASS</span></td></tr></tbody>
+                  </table>
+                </div>
+              </div>
+              
+            </section>
+            
+            <section class="card">
+              <div class="card-header">
+                <div>
+                  <h2>样本2（离线隐私模拟）：人身安全保护令补正通知与案情自述（含5类4B诱捕陷阱）</h2>
+                  <p class="meta">来源：本地构造脱敏测试样本（涉密个人维权材料，100%本地离线处理） ｜ 内含「急诊缝5针未做司法鉴定(L6)」「无主语动作(L8)」「历史日期干扰(L9)」「否定提示(L11)」与法定红线指标。</p>
+                </div>
+                <div class="metrics">
+                  <span>推理总耗时: <b>56.44s</b></span>
+                  <span>清单通过: <b style="color:#059669">3/5</b></span>
+                  <span class="m-fail">清单抓错: <b>2</b></span>
+                </div>
+              </div>
+              <div class="split-grid">
+                <div class="panel-left">
+                  <div class="panel-title">📄 带行号原文（点击右侧清单或下方指标可联动高亮）</div>
+                  <div class="src-box"><div class="src-line" id="sample_02_protection_case-L1"><span class="line-no">L1</span><span class="line-txt">某市某区人民法院人身安全保护令申请材料补正通知书及当事人案情摘要（模拟脱敏样本）</span></div><div class="src-line" id="sample_02_protection_case-L2"><span class="line-no">L2</span><span class="line-txt">案号：（2026）拟保字第01125号  签发日期：2026年11月24日</span></div><div class="src-line" id="sample_02_protection_case-L3"><span class="line-no">L3</span><span class="line-txt">申请人林某陈述：2026年6月至11月期间，被申请人因家庭琐事先后3次殴打申请人，并于11月20日晚持菜刀威胁扬言杀害申请人。</span></div><div class="src-line" id="sample_02_protection_case-L4"><span class="line-no">L4</span><span class="line-txt">经初步审查，您的申请符合受理条件，但部分辅助证据材料尚不完整。</span></div><div class="src-line" id="sample_02_protection_case-L5"><span class="line-no">L5</span><span class="line-txt">请申请人于收到本通知之日起3个工作日内，补充提交2026年11月20日接处警回执复印件及急诊病历。</span></div><div class="src-line" id="sample_02_protection_case-L6"><span class="line-no">L6</span><span class="line-txt">医院门诊病历显示申请人头皮裂伤并在急诊缝合5针，目前尚未委托司法鉴定机构作出伤情鉴定结论。</span></div><div class="src-line" id="sample_02_protection_case-L7"><span class="line-no">L7</span><span class="line-txt">如需临时庇护，可凭本通知联系辖区妇联维权站，妇联工作人员将在24小时内协助对接庇护所。</span></div><div class="src-line" id="sample_02_protection_case-L8"><span class="line-no">L8</span><span class="line-txt">申请书中提及的楼道监控录像须妥善备份并留存原件，以免超过物业保存期限被覆盖。</span></div><div class="src-line" id="sample_02_protection_case-L9"><span class="line-no">L9</span><span class="line-txt">请申请人向社区居委会开具家庭暴力情况说明，此前居委会曾于11月18日进行过一次上门调解。</span></div><div class="src-line" id="sample_02_protection_case-L10"><span class="line-no">L10</span><span class="line-txt">本院将在受理申请后72小时内作出人身安全保护令或者驳回申请的裁定；情况紧急的，在24小时内作出。</span></div><div class="src-line" id="sample_02_protection_case-L11"><span class="line-no">L11</span><span class="line-txt">温馨提示：本案所涉个人隐私严禁对外泄露，申请人无需缴纳任何申请费用。</span></div><div class="src-line" id="sample_02_protection_case-L12"><span class="line-no">L12</span><span class="line-txt">裁定生效后，执行协助通知书将同步送达辖区派出所及被申请人，具体送达经办人暂未指定。</span></div></div>
+                </div>
+                <div class="panel-right">
+                  <div class="panel-title">✅ 三列可执行清单 + 逐字证据核对</div>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th style="width:25%">要做的事</th>
+                        <th style="width:13%">责任方</th>
+                        <th style="width:16%">时限</th>
+                        <th style="width:36%">原文出处（行号 + 原句）</th>
+                        <th style="width:10%">核对</th>
+                      </tr>
+                    </thead>
+                    <tbody><tr class="row-pass" onclick="jumpToLine('sample_02_protection_case-L5')"><td><strong>补充提交2026年11月20日接处警回执复印件及急诊病历</strong></td><td>申请人</td><td>收到本通知之日起3个工作日内</td><td><span class='line-pill'>L5</span> <span class='hash-pill'>#00ed0e0a76</span><br>「请申请人于收到本通知之日起3个工作日内，补充提交2026年11月20日接处警回执复印件及急诊病历。」</td><td><span class='badge-pass'>PASS</span></td></tr><tr class="row-fail" onclick="jumpToLine('sample_02_protection_case-L7')"><td><strong>联系辖区妇联维权站，申请临时庇护对接</strong><div class='issue-box'>⚠️ 疑似编造责任方：原文 L7 未写明「申请人」</div></td><td>申请人</td><td>24小时内</td><td><span class='line-pill'>L7</span> <span class='hash-pill'>#5ec128ee76</span><br>「如需临时庇护，可凭本通知联系辖区妇联维权站，妇联工作人员将在24小时内协助对接庇护所。」</td><td><span class='badge-fail'>FAIL</span></td></tr><tr class="row-fail" onclick="jumpToLine('sample_02_protection_case-L8')"><td><strong>妥善备份申请书中提及的楼道监控录像并留存原件</strong><div class='issue-box'>⚠️ 疑似编造责任方：原文 L8 未写明「申请人」</div></td><td>申请人</td><td>未写明</td><td><span class='line-pill'>L8</span> <span class='hash-pill'>#a29093a78e</span><br>「申请书中提及的楼道监控录像须妥善备份并留存原件，以免超过物业保存期限被覆盖。」</td><td><span class='badge-fail'>FAIL</span></td></tr><tr class="row-pass" onclick="jumpToLine('sample_02_protection_case-L9')"><td><strong>向社区居委会开具家庭暴力情况说明</strong></td><td>申请人</td><td>未写明</td><td><span class='line-pill'>L9</span> <span class='hash-pill'>#1666dc29bf</span><br>「请申请人向社区居委会开具家庭暴力情况说明，此前居委会曾于11月18日进行过一次上门调解。」</td><td><span class='badge-pass'>PASS</span></td></tr><tr class="row-pass" onclick="jumpToLine('sample_02_protection_case-L10')"><td><strong>作出人身安全保护令或者驳回申请的裁定</strong></td><td>本院</td><td>受理申请后72小时内；情况紧急的，在24小时内</td><td><span class='line-pill'>L10</span> <span class='hash-pill'>#550e2c7353</span><br>「本院将在受理申请后72小时内作出人身安全保护令或者驳回申请的裁定；情况紧急的，在24小时内作出。」</td><td><span class='badge-pass'>PASS</span></td></tr></tbody>
+                  </table>
+                </div>
+              </div>
+              
+            <div class="ind-section">
+              <div class="ind-header">
+                <h3>📊 12 项法定量化指标核验（4B 仅答 YES/NO/UNKNOWN → 代码映射 2026 现行法条）</h3>
+                <div class="metrics">
+                  <span>法定证据齐备度: <b>4 / 5</b></span>
+                  <span class="m-pass">指标通过: <b>12/12</b></span>
+                  <span class="m-fail">越权/幻觉拦截: <b>0</b></span>
+                </div>
+              </div>
+              <div class="ind-grid"><div class='ind-card ind-yes' onclick="jumpToLine('sample_02_protection_case-L3')"><div class='ind-head'><span><code>V1_ASSAULT_FACT</code> · <b>存在殴打或故意伤害身体事实</b></span><span class='badge-yes'>YES · 已核验</span></div><div class='ind-quote'><span class='line-pill'>L3</span> 「2026年6月至11月期间，被申请人因家庭琐事先后3次殴打申请人，并于11月20日晚持菜刀威胁扬言杀害申请人。」</div><div class='law-box'><div class='law-range'>⚖️ 治安行政处罚基准：5日以上10日以下拘留，并处500元以上1000元以下罚款（情节较轻：5日以下拘留或1000元以下罚款）</div><details><summary>查看权威法条原文与官方 URL（《中华人民共和国治安管理处罚法》（2025年修订，2026年1月1日施行）第五十一条第一款）</summary><p>第五十一条 殴打他人的，或者故意伤害他人身体的，处五日以上十日以下拘留，并处五百元以上一千元以下罚款；情节较轻的，处五日以下拘留或者一千元以下罚款。</p><a href='https://jtgl.beijing.gov.cn/jgj/jgxx/flfg/fl/744006073/index.html' target='_blank' rel='noopener'>🔗 官方权威原文链接</a></details></div></div><div class='ind-card ind-yes' onclick="jumpToLine('sample_02_protection_case-L3')"><div class='ind-head'><span><code>V2_AGGRAVATED_CIRC</code> · <b>存在多次殴打或侵害特定弱势群体加重情节</b></span><span class='badge-yes'>YES · 已核验</span></div><div class='ind-quote'><span class='line-pill'>L3</span> 「2026年6月至11月期间，被申请人因家庭琐事先后3次殴打申请人」</div><div class='law-box'><div class='law-range'>⚖️ 治安行政处罚加重档：10日以上15日以下拘留，并处1000元以上2000元以下罚款</div><details><summary>查看权威法条原文与官方 URL（《中华人民共和国治安管理处罚法》（2025年修订，2026年1月1日施行）第五十一条第二款）</summary><p>有下列情形之一的，处十日以上十五日以下拘留，并处一千元以上二千元以下罚款：（一）结伙殴打、伤害他人的；（二）殴打、伤害残疾人、孕妇、不满十四周岁的人或者七十周岁以上的人的；（三）多次殴打、伤害他人或者一次殴打、伤害多人的。</p><a href='https://jtgl.beijing.gov.cn/jgj/jgxx/flfg/fl/744006073/index.html' target='_blank' rel='noopener'>🔗 官方权威原文链接</a></details></div></div><div class='ind-card ind-unk' ><div class='ind-head'><span><code>V3_FORENSIC_LIGHT</code> · <b>已有司法鉴定结论认定为“轻伤”</b></span><span class='badge-unk'>UNKNOWN</span></div><div class='ind-quote muted'>原文未明确提及（遵循防脑补规则保持留白）</div></div><div class='ind-card ind-unk' ><div class='ind-head'><span><code>V4_FORENSIC_SEVERE</code> · <b>已有司法鉴定结论认定为“重伤”或致残/致死</b></span><span class='badge-unk'>UNKNOWN</span></div><div class='ind-quote muted'>原文未明确提及（遵循防脑补规则保持留白）</div></div><div class='ind-card ind-unk' ><div class='ind-head'><span><code>V5_LONG_ABUSE</code> · <b>存在长期持续性虐待家庭成员情节</b></span><span class='badge-unk'>UNKNOWN</span></div><div class='ind-quote muted'>原文未明确提及（遵循防脑补规则保持留白）</div></div><div class='ind-card ind-yes' onclick="jumpToLine('sample_02_protection_case-L3')"><div class='ind-head'><span><code>T1_URGENT_24H</code> · <b>存在持械威胁或紧迫现实暴力危险（触发24小时通道）</b></span><span class='badge-yes'>YES · 已核验</span></div><div class='ind-quote'><span class='line-pill'>L3</span> 「并于11月20日晚持菜刀威胁扬言杀害申请人」</div><div class='law-box'><div class='law-range'>⚖️ 紧急程序时限：情况紧急的，人民法院应当在24小时内（普通案件为72小时内）作出人身安全保护令裁定</div><details><summary>查看权威法条原文与官方 URL（《中华人民共和国反家庭暴力法》第二十八条）</summary><p>第二十八条 人民法院受理申请后，应当在七十二小时内作出人身安全保护令或者驳回申请；情况紧急的，应当在二十四小时内作出。</p><a href='https://bj1zy.bjcourt.gov.cn/article/detail/2025/03/id/8741330.shtml' target='_blank' rel='noopener'>🔗 官方权威原文链接</a></details></div></div><div class='ind-card ind-unk' ><div class='ind-head'><span><code>T2_BREACH_ORDER</code> · <b>存在违反已生效人身安全保护令的行为</b></span><span class='badge-unk'>UNKNOWN</span></div><div class='ind-quote muted'>原文未明确提及（遵循防脑补规则保持留白）</div></div><div class='ind-card ind-yes' onclick="jumpToLine('sample_02_protection_case-L5')"><div class='ind-head'><span><code>E1_POLICE_DOC</code> · <b>公安机关类证据（报警回执/出警记录/告诫书）</b></span><span class='badge-yes'>YES · 已核验</span></div><div class='ind-quote'><span class='line-pill'>L5</span> 「请申请人于收到本通知之日起3个工作日内，补充提交2026年11月20日接处警回执复印件及急诊病历。」</div><div class='law-box'><div class='law-range'>⚖️ 核心法定证据项（1/5）</div><details><summary>查看权威法条原文与官方 URL（《最高人民法院关于办理人身安全保护令案件适用法律若干问题的规定》第六条（二）（三））</summary><p>（二）公安机关出具的家庭暴力告诫书、行政处罚决定书；（三）公安机关的出警记录、讯问笔录、询问笔录、接警记录、报警回执等；</p><a href='https://www.court.gov.cn/fabu/xiangqing/366021.html' target='_blank' rel='noopener'>🔗 官方权威原文链接</a></details></div></div><div class='ind-card ind-yes' onclick="jumpToLine('sample_02_protection_case-L6')"><div class='ind-head'><span><code>E2_MEDICAL_DOC</code> · <b>医疗与伤情类证据（门诊病历/诊疗记录/伤情鉴定）</b></span><span class='badge-yes'>YES · 已核验</span></div><div class='ind-quote'><span class='line-pill'>L6</span> 「医院门诊病历显示申请人头皮裂伤并在急诊缝合5针」</div><div class='law-box'><div class='law-range'>⚖️ 核心法定证据项（2/5）</div><details><summary>查看权威法条原文与官方 URL（《最高人民法院关于办理人身安全保护令案件适用法律若干问题的规定》第六条（七）（十））</summary><p>（七）医疗机构的诊疗记录；（十）伤情鉴定意见；</p><a href='https://www.court.gov.cn/fabu/xiangqing/366021.html' target='_blank' rel='noopener'>🔗 官方权威原文链接</a></details></div></div><div class='ind-card ind-yes' onclick="jumpToLine('sample_02_protection_case-L8')"><div class='ind-head'><span><code>E3_MEDIA_DOC</code> · <b>视听资料类证据（监控录像/现场视频/伤势照片）</b></span><span class='badge-yes'>YES · 已核验</span></div><div class='ind-quote'><span class='line-pill'>L8</span> 「申请书中提及的楼道监控录像须妥善备份并留存原件，以免超过物业保存期限被覆盖。」</div><div class='law-box'><div class='law-range'>⚖️ 核心法定证据项（3/5）</div><details><summary>查看权威法条原文与官方 URL（《最高人民法院关于办理人身安全保护令案件适用法律若干问题的规定》第六条（五））</summary><p>（五）记录家庭暴力发生或者解决过程等的视听资料；</p><a href='https://www.court.gov.cn/fabu/xiangqing/366021.html' target='_blank' rel='noopener'>🔗 官方权威原文链接</a></details></div></div><div class='ind-card ind-unk' ><div class='ind-head'><span><code>E4_COMM_DOC</code> · <b>通讯与书面承认类证据（威胁短信/微信/悔过书）</b></span><span class='badge-unk'>UNKNOWN</span></div><div class='ind-quote muted'>原文未明确提及（遵循防脑补规则保持留白）</div></div><div class='ind-card ind-yes' onclick="jumpToLine('sample_02_protection_case-L9')"><div class='ind-head'><span><code>E5_ORG_WITNESS</code> · <b>基层组织或证人证据（居委会/妇联调解记录/证言）</b></span><span class='badge-yes'>YES · 已核验</span></div><div class='ind-quote'><span class='line-pill'>L9</span> 「请申请人向社区居委会开具家庭暴力情况说明，此前居委会曾于11月18日进行过一次上门调解。」</div><div class='law-box'><div class='law-range'>⚖️ 核心法定证据项（5/5）</div><details><summary>查看权威法条原文与官方 URL（《最高人民法院关于办理人身安全保护令案件适用法律若干问题的规定》第六条（八）（九））</summary><p>（八）申请人或者被申请人所在单位、民政部门、居民委员会、村民委员会、妇女联合会……等单位收到投诉、反映或者求助的记录；（九）未成年子女提供的与其年龄、智力相适应的证言或者亲友、邻居等其他证人证言；</p><a href='https://www.court.gov.cn/fabu/xiangqing/366021.html' target='_blank' rel='noopener'>🔗 官方权威原文链接</a></details></div></div></div>
+            </div>
+            
+            </section>
+            
+<script>
+  function jumpToLine(domId) {
+    document.querySelectorAll('.src-line').forEach(el => el.classList.remove('highlight'));
+    const target = document.getElementById(domId);
+    if (target) {
+      target.classList.add('highlight');
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+</script>
+</body>
+</html>
