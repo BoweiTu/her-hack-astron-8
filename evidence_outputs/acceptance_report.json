@@ -1,5 +1,5 @@
 {
-  "checked_against_run": "2026-11-29 17:28:17",
+  "checked_against_run": "2026-11-29 22:18:29",
   "frozen_at": "2026-11-29 17:26:26 +08:00",
   "total": 9,
   "passed": 9,
@@ -67,7 +67,7 @@
       "id": "P9",
       "desc": "单次完整运行总耗时低于 180 秒（冷启动含模型加载）",
       "expected": "< 180",
-      "actual": "101.32 s",
+      "actual": "42.32 s",
       "verdict": "PASS"
     }
   ]
