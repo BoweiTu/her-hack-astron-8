@@ -4,7 +4,7 @@
 > 1. 标题粘这个（英文优先）：
 >    `[HER Hack-Astron #8] [Spark × SkillHub] EvidenceFirst — Verifiable Legal Checklist Auditor for Domestic-Violence Filings`
 > 2. 正文从下面「English submission」开始整段复制，到中文部分结尾。
-> 3. `[方括号]` 还剩 2 处待填：Hugging Face 主页（第 216 行）、演示视频链接（第 95 行）。
+> 3. 还剩 2 项信息待补，共 5 处：Hugging Face 主页（第 216、330 行，以及 `AI_DISCLOSURE.md` 第 15 行）、演示视频链接（第 95、286 行）。
 
 ---
 
@@ -327,7 +327,7 @@ python check_acceptance.py
 
 ## 贡献者与披露
 
-**人类贡献者**：`[你的名字]`　GitHub：`[主页]`　Hugging Face：`[主页]`
+**人类贡献者**：`屠博为（BoweiTu）`　GitHub：`https://github.com/BoweiTu`　Hugging Face：`[HF 主页]`
 个人参赛。贡献：选定选题与用户场景、设定"模型不得做法律判断"的边界、提供并脱敏样本、执行全部本地运行、录制演示视频、决定提交内容。
 
 **AI 辅助**：AI 编程助手参与代码实现与调试、法条抓取与逐字核对、HTML 报告生成与文档起草。所有模型推理均由人类参赛者在本机执行。AI 工具**不作为人类贡献者登记**。
